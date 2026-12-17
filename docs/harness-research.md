@@ -581,12 +581,18 @@ Inputs:
 | Gemini CLI local `outfile` telemetry format (pretty-printed records, shared file), `gemini_cli.tool_call` fields, decision enum mapping | `docs/cli/telemetry.md`, `file-exporters.ts`, `types.ts`, `tool-call-decision.ts`, `loggers.test.ts`, `scheduler.ts` |
 | Stars and licenses in §1 | GitHub REST API, 2026-12-17 |
 
+### Live-confirmed with the tool installed
+
+- **OpenCode v2.5.1 (Windows, 2026-12-17)**: local plugin loads from `.opencode/plugins/canary-gate.ts`;
+  `permission.asked` + `permission.replied` arrive via `ctx.event.subscribe`; `created` is epoch milliseconds;
+  default permission policy is allow-all, so a project `opencode.json` with
+  `{ "action": "shell", "resource": "*", "effect": "ask" }` is required to see prompts. "Allow once" executed
+  the shell command and "Reject" kept the file; both events reached `/v1/events` with `source: opencode`,
+  `action_class: shell`, `risk: high`.
+
 ### Needs a human with the tool installed
 
-1. **OpenCode**: that a local V2 plugin loads from `.opencode/plugins/` (or `opencode.jsonc` `plugins`) without
-   extra dependencies, that `permission.asked`/`permission.replied` are actually delivered to
-   `ctx.event.subscribe` for interactive prompts, and the real `location`/`metadata` values.
-2. **Claude Code**: the exact OTLP/JSON body Claude Code posts (`Content-Type`, resource attributes vs record
+1. **Claude Code**: the exact OTLP/JSON body Claude Code posts (`Content-Type`, resource attributes vs record
    attributes, attribute value encoding), that `PreToolUse` always arrives before `tool_decision` for the same
    `tool_use_id`, and that `OTEL_LOG_TOOL_DETAILS=1` adds the expected command keys. Also confirm behavior on
    Windows PowerShell hooks.
@@ -742,7 +748,9 @@ Built and fixture-tested without installing any harness:
 - [x] Fixture demo verified end to end against a live `canary serve` on a test port: each adapter posted fixtures,
   `/v1/summary` and `/v1/report.md` showed the expected reviewers and sources, `canary simulate` posted 22 events, then
   the server was stopped.
-- [ ] Human-with-tool confirmation results recorded for each harness (Layer C) — still open; see each adapter README's
+- [x] Human-with-tool confirmation recorded for **OpenCode** (v2.5.1, Windows, 2026-12-17) — see §6 and
+  `adapters/opencode/README.md`.
+- [ ] Human-with-tool confirmation recorded for Claude Code and Codex — still open; see each adapter README's
   "Connecting a real ... install" section and the checklist in §7.
 - [ ] Optional 4th adapter: Gemini CLI (outfile tail + pretty-printed JSON parser + timing-bias caveat).
 

@@ -31,14 +31,18 @@ Source of truth (read 2026-12-17):
 - `ctx.event.subscribe` is the V2 replacement for the V1 `event` hook.
 - Rules with `effect: "allow"` never prompt and therefore produce no `permission.asked`.
 
-### Needs a human with OpenCode installed
+### Live-verified (OpenCode v2.5.1, Windows, 2026-12-17)
 
-- That a local V2 plugin loads from `.opencode/plugins/` (or the configured `plugins` directory) and the `@opencode/plugin`
-  import resolves in your OpenCode version.
-- That interactive prompts deliver both `permission.asked` and `permission.replied` to the subscription.
-- Whether `created` is epoch milliseconds or seconds (the adapter accepts both; values below `1e11` are treated as seconds)
-  and whether reject feedback arrives in another event (the V2 schema only lists `reply`).
-- Real `location` / `metadata` values (pass-through into Canary `metadata`).
+- A local V2 plugin loads from `.opencode/plugins/canary-gate.ts` with the `@opencode/plugin` import.
+- Interactive prompts deliver both `permission.asked` and `permission.replied` to `ctx.event.subscribe`.
+- `created` is epoch milliseconds (e.g. `1797521525244`) and the V2 `{ id, created, type, data }` envelope is used.
+- **OpenCode's default permission policy is allow-all** (`{ "action": "*", "resource": "*", "effect": "allow" }`),
+  so no prompt appears until a project `opencode.json` adds an `ask` rule for `shell` (see step 4 below). After
+  that, "Allow once" ran the shell command and "Reject" left the file untouched; both arrived as
+  `source: opencode`, `action_class: shell`, `risk: high` decisions for the reviewer.
+
+Still worth checking on other versions: whether reject feedback arrives in another event, and real
+`location` / `metadata` variations (both are passed through into Canary `metadata`).
 
 ## Event mapping
 
@@ -101,15 +105,19 @@ Environment:
 3. Copy `plugin/canary-gate.ts` to `<project>/.opencode/plugins/canary-gate.ts`, or add a local plugin directory to
    `plugins` in `opencode.jsonc`. The plugin forwards `permission.asked` and `permission.replied` to
    `http://127.0.0.1:8788/event` (override with `CANARY_ADAPTER_URL`).
-4. Make sure at least one rule resolves to `ask`, for example:
+4. Make sure at least one rule resolves to `ask`. OpenCode's default policy is allow-all, so without this
+   no prompt appears. Create `opencode.json` in the project root:
 
    ```jsonc
    {
+     "$schema": "https://opencode.ai/config.json",
      "permissions": [
        { "action": "shell", "resource": "*", "effect": "ask" }
      ]
    }
    ```
+
+   Then run `opencode reload` (or reopen OpenCode).
 
 5. Trigger a prompt and choose "Allow once" once and "Reject" once. Check `curl -s http://127.0.0.1:8787/v1/summary`:
    the reviewer should show two decisions, with `requested_at`/`decided_at` matching how long you took.

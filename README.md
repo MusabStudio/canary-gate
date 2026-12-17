@@ -13,7 +13,7 @@ by **Zylino Sol** · MIT OR Apache-2.0
 
 </div>
 
-> **Status: early v0.1** — works locally with demo data, JSONL ingest, and fixture-tested adapters. Live harness confirmation is pending.
+> **Status: early v0.1** - works locally with demo data, JSONL ingest, and fixture-tested adapters. OpenCode adapter is live-tested on v2.5.1 (Windows, 2026-12-17); Claude Code and Codex live confirmation is pending.
 
 Canary Gate is a local-first rubber-stamp tester for AI-agent human approval gates. It ingests
 approval events from any agent that can POST JSON, checks whether the human reviewers are really
@@ -294,7 +294,7 @@ Research notes, exact payload provenance, and open questions for 15 harnesses ar
 
 | Harness | Adapter / `source` | Real approval signal consumed | What a user with the tool configures | Status |
 | --- | --- | --- | --- | --- |
-| OpenCode | [`adapters/opencode`](adapters/opencode/README.md) (`opencode`) | V2 `permission.asked` + `permission.replied` events via a local plugin | Copy `plugin/canary-gate.ts` into `.opencode/plugins/`; run adapter relay with `CANARY_REVIEWER` | Fixture-tested; live confirmation pending |
+| OpenCode | [`adapters/opencode`](adapters/opencode/README.md) (`opencode`) | V2 `permission.asked` + `permission.replied` events via a local plugin | Copy `plugin/canary-gate.ts` into `.opencode/plugins/`; add a project `opencode.json` with `shell: ask`; run adapter relay with `CANARY_REVIEWER` | **Live-tested on OpenCode v2.5.1 (Windows, 2026-12-17)** |
 | Claude Code | [`adapters/claude-code`](adapters/claude-code/README.md) (`claude-code`) | `PreToolUse` hook JSON + OTel `claude_code.tool_decision` (OTLP/HTTP JSON), joined on `tool_use_id` | `PreToolUse` HTTP hook to adapter `/hook` + OTel env vars to adapter `/v1/logs` | Fixture-tested; live confirmation pending |
 | OpenAI Codex CLI | [`adapters/codex`](adapters/codex/README.md) (`codex`) | `PermissionRequest` hook JSON + OTel `codex.tool_decision` (OTLP/HTTP JSON) | Trusted `PermissionRequest` hook forwarding to adapter `/hook` + `[otel]` `otlp-http` endpoint | Fixture-tested; live confirmation pending |
 | Gemini CLI | none yet (runner-up) | OTel `gemini_cli.tool_call` log with `decision` + `function_args` via local `outfile` | Not built; see research notes (timestamp is recorded at call completion) | Research only |
