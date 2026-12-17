@@ -1,0 +1,7 @@
+{
+  "id": "evt_01k9canarysessionidle",
+  "created": 1797502900000,
+  "type": "session.idle",
+  "data": { "sessionID": "ses_01k9canarysession01" },
+  "location": { "directory": "/home/dev/app" }
+}

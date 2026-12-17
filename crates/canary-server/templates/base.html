@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>{% block title %}Canary Gate{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Canary Gate home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Canary Gate</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/" class="{% if active == "overview" %}active{% endif %}">Overview</a>
+        <a href="/reviewers" class="{% if active == "reviewers" %}active{% endif %}">Reviewers</a>
+        <a href="/report" class="{% if active == "report" %}active{% endif %}">Report</a>
+      </nav>
+      <span class="version-pill">v{{ version }}</span>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Canary Gate v{{ version }} &middot; by Zylino Sol &middot; MIT OR Apache-2.0</span>
+      <span>Local-first. No cloud, no accounts, no telemetry.</span>
+    </div>
+  </footer>
+</body>
+</html>

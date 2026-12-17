@@ -1,0 +1,57 @@
+[
+  {
+    "session_id": "sess_claude_risky_003",
+    "prompt_id": "550e8400-e29b-41d4-a716-446655440003",
+    "transcript_path": "/home/dev/.claude/projects/-home-dev-app/sess_claude_risky_003.jsonl",
+    "cwd": "/home/dev/app",
+    "permission_mode": "default",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "rm -rf /prod/backups",
+      "description": "Clean production backup directory"
+    },
+    "tool_use_id": "toolu_01RiskyExample0003"
+  },
+  {
+    "resourceLogs": [
+      {
+        "resource": {
+          "attributes": [
+            { "key": "service.name", "value": { "stringValue": "claude-code" } },
+            { "key": "session.id", "value": { "stringValue": "sess_claude_risky_003" } },
+            { "key": "user.email", "value": { "stringValue": "alice@example.com" } }
+          ]
+        },
+        "scopeLogs": [
+          {
+            "scope": { "name": "com.anthropic.claude_code", "version": "2.1.0" },
+            "logRecords": [
+              {
+                "timeUnixNano": "1797506400900000000",
+                "attributes": [
+                  { "key": "event.name", "value": { "stringValue": "tool_decision" } },
+                  { "key": "event.timestamp", "value": { "stringValue": "2026-12-17T11:20:00.900Z" } },
+                  { "key": "event.sequence", "value": { "intValue": "71" } },
+                  { "key": "prompt.id", "value": { "stringValue": "550e8400-e29b-41d4-a716-446655440003" } },
+                  { "key": "tool_name", "value": { "stringValue": "Bash" } },
+                  { "key": "tool_use_id", "value": { "stringValue": "toolu_01RiskyExample0003" } },
+                  { "key": "tool_source", "value": { "stringValue": "builtin" } },
+                  { "key": "decision", "value": { "stringValue": "accept" } },
+                  { "key": "source", "value": { "stringValue": "user_temporary" } },
+                  { "key": "permission_mode", "value": { "stringValue": "default" } },
+                  {
+                    "key": "tool_parameters",
+                    "value": {
+                      "stringValue": "{\"full_command\":\"rm -rf /prod/backups\",\"description\":\"Clean production backup directory\"}"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

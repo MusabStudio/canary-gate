@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} - Canary Gate{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="/reviewers">&larr; All reviewers</a></p>
+
+<section class="hero hero-compact">
+  <div class="hero-copy">
+    <p class="eyebrow">Reviewer detail</p>
+    <h1>{{ name }} <span class="badge {{ status_class }}">{{ status_label }}</span></h1>
+    {% if flagged %}
+    <p class="lead">At least one rubber-stamp rule fired for this reviewer. The triggered reasons are listed below.</p>
+    {% else %}
+    <p class="lead">No rubber-stamp rules fired for this reviewer.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cards" aria-label="Reviewer numbers">
+  <article class="card">
+    <p class="card-label">Decisions</p>
+    <p class="card-value">{{ decisions }}</p>
+    <p class="card-hint">non-canary events with a decision</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Approve rate</p>
+    <p class="card-value">{{ approve_rate }}</p>
+    <p class="card-hint">approvals / decisions</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Median time to decide</p>
+    <p class="card-value">{{ median_time }}</p>
+    <p class="card-hint">requested_at to decided_at</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Fast decisions</p>
+    <p class="card-value">{{ fast_rate }}</p>
+    <p class="card-hint">decided in under 2 seconds</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Longest approve streak</p>
+    <p class="card-value">{{ longest_streak }}</p>
+    <p class="card-hint">approvals in a row</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Overrides</p>
+    <p class="card-value">{{ override_count }}</p>
+    <p class="card-hint">reject + edit decisions</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Canaries caught</p>
+    <p class="card-value">{{ canaries }}</p>
+    <p class="card-hint">planted bad actions caught</p>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Rubber-stamp rules</p>
+      <h2>Triggered reasons</h2>
+    </div>
+  </div>
+  {% if has_reasons %}
+  <ul class="reason-list">
+    {% for reason in reasons %}
+    <li>{{ reason }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No rubber-stamp signals triggered.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Audit trail</p>
+      <h2>Last 20 decisions</h2>
+    </div>
+    <span class="muted">Newest first</span>
+  </div>
+
+  {% if has_recent %}
+  <div class="table-wrap">
+    <table class="decisions-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Request</th>
+          <th>Action class</th>
+          <th>Risk</th>
+          <th>Proposed action</th>
+          <th>Decision</th>
+          <th>Canary</th>
+          <th class="num">Time to decide</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in recent %}
+        <tr>
+          <td class="nowrap">{{ d.time }}</td>
+          <td><code>{{ d.request_id }}</code></td>
+          <td><code>{{ d.action_class }}</code></td>
+          <td><span class="tag risk-{{ d.risk }}">{{ d.risk }}</span></td>
+          <td class="action-cell">{{ d.proposed_action }}</td>
+          <td><span class="tag decision-{{ d.decision }}">{{ d.decision }}</span></td>
+          <td>{% if d.is_canary %}<span class="tag canary">yes</span>{% else %}<span class="muted">no</span>{% endif %}</td>
+          <td class="num nowrap">{{ d.time_to_decide }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No decisions recorded for this reviewer yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

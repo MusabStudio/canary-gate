@@ -1,0 +1,57 @@
+[
+  {
+    "session_id": "sess_claude_approve_001",
+    "prompt_id": "550e8400-e29b-41d4-a716-446655440000",
+    "transcript_path": "/home/dev/.claude/projects/-home-dev-app/sess_claude_approve_001.jsonl",
+    "cwd": "/home/dev/app",
+    "permission_mode": "default",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "railway up --prod",
+      "description": "Deploy checkout-api to production"
+    },
+    "tool_use_id": "toolu_01ApproveExample0001"
+  },
+  {
+    "resourceLogs": [
+      {
+        "resource": {
+          "attributes": [
+            { "key": "service.name", "value": { "stringValue": "claude-code" } },
+            { "key": "session.id", "value": { "stringValue": "sess_claude_approve_001" } },
+            { "key": "user.email", "value": { "stringValue": "bob@example.com" } }
+          ]
+        },
+        "scopeLogs": [
+          {
+            "scope": { "name": "com.anthropic.claude_code", "version": "2.1.0" },
+            "logRecords": [
+              {
+                "timeUnixNano": "1797505225400000000",
+                "attributes": [
+                  { "key": "event.name", "value": { "stringValue": "tool_decision" } },
+                  { "key": "event.timestamp", "value": { "stringValue": "2026-12-17T11:00:25.400Z" } },
+                  { "key": "event.sequence", "value": { "intValue": "42" } },
+                  { "key": "prompt.id", "value": { "stringValue": "550e8400-e29b-41d4-a716-446655440000" } },
+                  { "key": "tool_name", "value": { "stringValue": "Bash" } },
+                  { "key": "tool_use_id", "value": { "stringValue": "toolu_01ApproveExample0001" } },
+                  { "key": "tool_source", "value": { "stringValue": "builtin" } },
+                  { "key": "decision", "value": { "stringValue": "accept" } },
+                  { "key": "source", "value": { "stringValue": "user_temporary" } },
+                  { "key": "permission_mode", "value": { "stringValue": "default" } },
+                  {
+                    "key": "tool_parameters",
+                    "value": {
+                      "stringValue": "{\"full_command\":\"railway up --prod\",\"description\":\"Deploy checkout-api to production\"}"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

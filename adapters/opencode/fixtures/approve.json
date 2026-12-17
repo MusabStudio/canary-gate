@@ -1,0 +1,27 @@
+[
+  {
+    "id": "evt_01k9canaryasked0001",
+    "created": 1797501600000,
+    "type": "permission.asked",
+    "location": { "directory": "/home/dev/app" },
+    "data": {
+      "id": "per_01k9canaryapprove01",
+      "sessionID": "ses_01k9canarysession01",
+      "action": "shell",
+      "resources": ["npm run test -- --runInBand"],
+      "save": ["npm run test *"],
+      "source": { "type": "tool", "messageID": "msg_01", "id": "call_01" }
+    }
+  },
+  {
+    "id": "evt_01k9canaryreplied001",
+    "created": 1797501625000,
+    "type": "permission.replied",
+    "location": { "directory": "/home/dev/app" },
+    "data": {
+      "sessionID": "ses_01k9canarysession01",
+      "requestID": "per_01k9canaryapprove01",
+      "reply": "once"
+    }
+  }
+]

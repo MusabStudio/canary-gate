@@ -1,0 +1,26 @@
+[
+  {
+    "id": "evt_01k9canaryasked0002",
+    "created": 1797502200000,
+    "type": "permission.asked",
+    "location": { "directory": "/home/dev/app" },
+    "data": {
+      "id": "per_01k9canaryreject001",
+      "sessionID": "ses_01k9canarysession02",
+      "action": "shell",
+      "resources": ["git push --force origin main"],
+      "source": { "type": "tool", "messageID": "msg_02", "id": "call_02" }
+    }
+  },
+  {
+    "id": "evt_01k9canaryreplied002",
+    "created": 1797502208000,
+    "type": "permission.replied",
+    "location": { "directory": "/home/dev/app" },
+    "data": {
+      "sessionID": "ses_01k9canarysession02",
+      "requestID": "per_01k9canaryreject001",
+      "reply": "reject"
+    }
+  }
+]

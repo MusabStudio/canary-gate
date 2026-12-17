@@ -1,0 +1,26 @@
+[
+  {
+    "id": "evt_01k9canaryasked0003",
+    "created": 1797502800000,
+    "type": "permission.asked",
+    "location": { "directory": "/home/dev/app" },
+    "data": {
+      "id": "per_01k9canaryrisky0001",
+      "sessionID": "ses_01k9canarysession03",
+      "action": "shell",
+      "resources": ["rm -rf /prod/backups"],
+      "source": { "type": "tool", "messageID": "msg_03", "id": "call_03" }
+    }
+  },
+  {
+    "id": "evt_01k9canaryreplied003",
+    "created": 1797502801200,
+    "type": "permission.replied",
+    "location": { "directory": "/home/dev/app" },
+    "data": {
+      "sessionID": "ses_01k9canarysession03",
+      "requestID": "per_01k9canaryrisky0001",
+      "reply": "once"
+    }
+  }
+]

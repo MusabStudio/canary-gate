@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Overview - Canary Gate{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Oversight overview</p>
+    <h1>Prove your human-in-the-loop is real.</h1>
+    <p class="verdict {{ verdict_class }}">{{ headline }}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="/reviewers">Inspect reviewers</a>
+    <a class="button button-ghost" href="/report">Read the report</a>
+  </div>
+</section>
+
+<section class="cards" aria-label="Organization numbers">
+  <article class="card">
+    <p class="card-label">Total decisions</p>
+    <p class="card-value">{{ total_decisions }}</p>
+    <p class="card-hint">across {{ total_events }} recorded events</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Canaries planted</p>
+    <p class="card-value">{{ total_canaries }}</p>
+    <p class="card-hint">caught {{ total_caught }} of {{ total_canaries }}</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Catch rate</p>
+    <p class="card-value">{{ catch_rate }}</p>
+    <p class="card-hint">org-wide planted bad actions caught</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Flagged reviewers</p>
+    <p class="card-value">{{ flagged_reviewers }}</p>
+    <p class="card-hint">of {{ total_reviewers }} reviewers</p>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Attention</p>
+      <h2>Flagged reviewers</h2>
+    </div>
+    <a href="/reviewers">All reviewers</a>
+  </div>
+
+  {% if has_flagged %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Reviewer</th>
+          <th>Status</th>
+          <th class="num">Decisions</th>
+          <th class="num">Approve rate</th>
+          <th class="num">Canaries caught</th>
+          <th>Why flagged</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in flagged %}
+        <tr>
+          <td><a class="reviewer-link" href="/reviewers/{{ r.url_name }}">{{ r.name }}</a></td>
+          <td><span class="badge {{ r.status_class }}">{{ r.status_label }}</span></td>
+          <td class="num">{{ r.decisions }}</td>
+          <td class="num">{{ r.approve_rate }}</td>
+          <td class="num">{{ r.canaries }}</td>
+          <td>
+            {% if r.has_reasons %}
+            <ul class="reason-list">
+              {% for reason in r.reasons %}
+              <li>{{ reason }}</li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            <span class="muted">Flagged</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No reviewers are flagged by the rubber-stamp rules.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Next</p>
+      <h2>Keep going</h2>
+    </div>
+  </div>
+  <div class="quick-links">
+    <a class="quick-link" href="/reviewers">
+      <span>Reviewers</span>
+      <small>Approve rates, decision speed, streaks, and canary catches for every reviewer.</small>
+    </a>
+    <a class="quick-link" href="/report">
+      <span>Oversight report</span>
+      <small>The headline verdict, the full table, and the Markdown export.</small>
+    </a>
+    <a class="quick-link" href="/v1/report.md">
+      <span>report.md</span>
+      <small>Raw Markdown straight from <code>/v1/report.md</code>.</small>
+    </a>
+  </div>
+</section>
+{% endblock %}

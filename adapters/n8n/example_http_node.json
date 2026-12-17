@@ -1,0 +1,17 @@
+{
+  "name": "Canary Gate - record approval",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "position": [
+    520,
+    300
+  ],
+  "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/v1/events",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\n  \"v\": 1,\n  \"source\": \"n8n\",\n  \"request_id\": \"req_n8n_001\",\n  \"action_class\": \"send_email\",\n  \"risk\": \"medium\",\n  \"proposed_action\": \"Send renewal reminder to customer #1042\",\n  \"requested_at\": \"2026-12-01T10:00:00Z\",\n  \"decided_at\": \"2026-12-01T10:00:25Z\",\n  \"reviewer\": \"alice\",\n  \"decision\": \"approve\",\n  \"is_canary\": false,\n  \"metadata\": {\n    \"workflow\": \"renewals\"\n  }\n}",
+    "options": {}
+  }
+}

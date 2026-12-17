@@ -1,0 +1,53 @@
+[
+  {
+    "session_id": "thr_0199codexauto005",
+    "turn_id": "turn_auto_1",
+    "transcript_path": "/home/dev/.codex/sessions/2026/12/17/rollout-2026-12-17T12-30-00-thr_0199codexauto005.jsonl",
+    "cwd": "/home/dev/app",
+    "hook_event_name": "PermissionRequest",
+    "model": "gpt-6.1-sol",
+    "permission_mode": "default",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "ls -la",
+      "description": "List workspace files"
+    }
+  },
+  {
+    "resourceLogs": [
+      {
+        "resource": {
+          "attributes": [
+            { "key": "service.name", "value": { "stringValue": "codex-cli" } },
+            { "key": "user.email", "value": { "stringValue": "bob@example.com" } }
+          ]
+        },
+        "scopeLogs": [
+          {
+            "scope": { "name": "codex_otel", "version": "0.104.0" },
+            "logRecords": [
+              {
+                "timeUnixNano": "1797510600100000000",
+                "attributes": [
+                  { "key": "event.name", "value": { "stringValue": "codex.tool_decision" } },
+                  { "key": "event.timestamp", "value": { "stringValue": "2026-12-17T12:30:00.100Z" } },
+                  { "key": "tool_name", "value": { "stringValue": "exec_command" } },
+                  { "key": "tool_namespace", "value": { "stringValue": "functions" } },
+                  { "key": "call_id", "value": { "stringValue": "call_codex_auto_005" } },
+                  { "key": "decision", "value": { "stringValue": "approved" } },
+                  { "key": "source", "value": { "stringValue": "config" } },
+                  { "key": "conversation.id", "value": { "stringValue": "thr_0199codexauto005" } },
+                  { "key": "app.version", "value": { "stringValue": "0.104.0" } },
+                  { "key": "auth_mode", "value": { "stringValue": "chatgpt" } },
+                  { "key": "model", "value": { "stringValue": "gpt-6.1-sol" } },
+                  { "key": "terminal.type", "value": { "stringValue": "vscode" } },
+                  { "key": "originator", "value": { "stringValue": "codex_cli_rs" } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

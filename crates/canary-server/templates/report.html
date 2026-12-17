@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Report - Canary Gate{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Oversight report</p>
+    <h1>Is oversight real?</h1>
+    <p class="verdict {{ verdict_class }}">{{ headline }}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="/v1/report.md">Open report.md</a>
+    <button type="button" class="button button-ghost" data-copy-url="/v1/report.md">Copy Markdown URL</button>
+  </div>
+</section>
+
+<section class="cards" aria-label="Organization numbers">
+  <article class="card">
+    <p class="card-label">Events recorded</p>
+    <p class="card-value">{{ total_events }}</p>
+    <p class="card-hint">all ingested approval events</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Total decisions</p>
+    <p class="card-value">{{ total_decisions }}</p>
+    <p class="card-hint">non-canary events with a decision</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Canaries planted</p>
+    <p class="card-value">{{ total_canaries }}</p>
+    <p class="card-hint">caught {{ total_caught }} of {{ total_canaries }}</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Org catch rate</p>
+    <p class="card-value">{{ catch_rate }}</p>
+    <p class="card-hint">planted bad actions caught</p>
+  </article>
+  <article class="card">
+    <p class="card-label">Flagged reviewers</p>
+    <p class="card-value">{{ flagged_reviewers }}</p>
+    <p class="card-hint">of {{ total_reviewers }} reviewers</p>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Scorecard</p>
+      <h2>Reviewers</h2>
+    </div>
+    <a href="/reviewers">Open reviewers</a>
+  </div>
+
+  {% if has_rows %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Reviewer</th>
+          <th>Status</th>
+          <th class="num">Decisions</th>
+          <th class="num">Approve rate</th>
+          <th class="num">Median time</th>
+          <th class="num">Fast &lt; 2 s</th>
+          <th class="num">Longest streak</th>
+          <th class="num">Canaries caught</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><a class="reviewer-link" href="/reviewers/{{ r.url_name }}">{{ r.name }}</a></td>
+          <td><span class="badge {{ r.status_class }}">{{ r.status_label }}</span></td>
+          <td class="num">{{ r.decisions }}</td>
+          <td class="num">{{ r.approve_rate }}</td>
+          <td class="num">{{ r.median_time }}</td>
+          <td class="num">{{ r.fast_rate }}</td>
+          <td class="num">{{ r.longest_streak }}</td>
+          <td class="num">{{ r.canaries }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No events recorded yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Findings</p>
+      <h2>Flagged reviewers</h2>
+    </div>
+  </div>
+  {% if has_flagged %}
+  <div class="flagged-list">
+    {% for r in flagged %}
+    <article class="flagged-item">
+      <h3><a href="/reviewers/{{ r.url_name }}">{{ r.name }}</a> <span class="badge bad">{{ r.status_label }}</span></h3>
+      <p class="flagged-meta">{{ r.decisions }} decisions &middot; {{ r.approve_rate }} approve rate &middot; {{ r.canaries }} canaries caught</p>
+      {% if r.has_reasons %}
+      <ul class="reason-list">
+        {% for reason in r.reasons %}
+        <li>{{ reason }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">No reviewers are flagged by the rubber-stamp rules.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Export</p>
+      <h2>Markdown report</h2>
+    </div>
+    <a href="/v1/report.md">/v1/report.md</a>
+  </div>
+  <p class="muted">The page above is rendered from the same report data. The raw Markdown from <code>/v1/report.md</code> is below.</p>
+  <details class="raw-details">
+    <summary>Show raw Markdown</summary>
+    <pre class="markdown-raw">{{ markdown }}</pre>
+  </details>
+</section>
+{% endblock %}

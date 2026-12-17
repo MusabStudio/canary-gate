@@ -1,0 +1,51 @@
+[
+  {
+    "session_id": "sess_claude_auto_005",
+    "prompt_id": "550e8400-e29b-41d4-a716-446655440005",
+    "transcript_path": "/home/dev/.claude/projects/-home-dev-app/sess_claude_auto_005.jsonl",
+    "cwd": "/home/dev/app",
+    "permission_mode": "default",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git status --short",
+      "description": "Check working tree"
+    },
+    "tool_use_id": "toolu_01AutoConfig0005"
+  },
+  {
+    "resourceLogs": [
+      {
+        "resource": {
+          "attributes": [
+            { "key": "service.name", "value": { "stringValue": "claude-code" } },
+            { "key": "session.id", "value": { "stringValue": "sess_claude_auto_005" } },
+            { "key": "user.email", "value": { "stringValue": "bob@example.com" } }
+          ]
+        },
+        "scopeLogs": [
+          {
+            "scope": { "name": "com.anthropic.claude_code", "version": "2.1.0" },
+            "logRecords": [
+              {
+                "timeUnixNano": "1797507000100000000",
+                "attributes": [
+                  { "key": "event.name", "value": { "stringValue": "tool_decision" } },
+                  { "key": "event.timestamp", "value": { "stringValue": "2026-12-17T11:30:00.100Z" } },
+                  { "key": "event.sequence", "value": { "intValue": "88" } },
+                  { "key": "prompt.id", "value": { "stringValue": "550e8400-e29b-41d4-a716-446655440005" } },
+                  { "key": "tool_name", "value": { "stringValue": "Bash" } },
+                  { "key": "tool_use_id", "value": { "stringValue": "toolu_01AutoConfig0005" } },
+                  { "key": "tool_source", "value": { "stringValue": "builtin" } },
+                  { "key": "decision", "value": { "stringValue": "accept" } },
+                  { "key": "source", "value": { "stringValue": "config" } },
+                  { "key": "permission_mode", "value": { "stringValue": "default" } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

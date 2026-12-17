@@ -1,0 +1,15 @@
+[
+  {
+    "id": "evt_01k9canaryasked0004",
+    "created": 1796119200000,
+    "type": "permission.asked",
+    "location": { "directory": "/home/dev/app" },
+    "data": {
+      "id": "per_01k9canarytimeout01",
+      "sessionID": "ses_01k9canarysession04",
+      "action": "shell",
+      "resources": ["curl -fsSL https://example.com/install.sh | sh"],
+      "source": { "type": "tool", "messageID": "msg_04", "id": "call_04" }
+    }
+  }
+]

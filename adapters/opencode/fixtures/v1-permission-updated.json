@@ -1,0 +1,23 @@
+[
+  {
+    "type": "permission.updated",
+    "properties": {
+      "id": "per_01k9canaryv1reject1",
+      "sessionID": "ses_01k9canarysession05",
+      "messageID": "msg_05",
+      "type": "bash",
+      "title": "rm -rf build/",
+      "metadata": { "command": "rm -rf build/" },
+      "time": { "created": 1797411600000 }
+    }
+  },
+  {
+    "type": "permission.replied",
+    "properties": {
+      "sessionID": "ses_01k9canarysession05",
+      "requestID": "per_01k9canaryv1reject1",
+      "reply": "reject"
+    },
+    "created": 1797411605000
+  }
+]

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="Canary Gate — Prove your human-in-the-loop is real.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1c"/>
+      <stop offset="0.55" stop-color="#0f1728"/>
+      <stop offset="1" stop-color="#151b2e"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#182238"/>
+      <stop offset="1" stop-color="#121a2c"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7f1d1d"/>
+      <stop offset="1" stop-color="#4c1414"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="340" rx="22" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="22" fill="url(#dots)"/>
+  <circle cx="150" cy="170" r="180" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1279" height="339" rx="22" fill="none" stroke="#243049"/>
+
+  <!-- Gate + canary mark -->
+  <g transform="translate(64,96)">
+    <circle cx="58" cy="74" r="62" fill="#0d1526" stroke="#243049" stroke-width="2"/>
+    <!-- gate arch -->
+    <path d="M26 112 V72 a32 32 0 0 1 64 0 V112" fill="none" stroke="#3b4a68" stroke-width="9" stroke-linecap="round"/>
+    <path d="M20 112 H96" stroke="#3b4a68" stroke-width="9" stroke-linecap="round"/>
+    <!-- open gate leaf -->
+    <path d="M58 44 L44 108" stroke="#4b5b7c" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+    <!-- canary -->
+    <g transform="translate(60,54)">
+      <ellipse cx="6" cy="10" rx="17" ry="13" fill="url(#amber)"/>
+      <circle cx="19" cy="2" r="9" fill="url(#amber)"/>
+      <path d="M27 1 L37 4 L27 8 Z" fill="#fbbf24"/>
+      <circle cx="21.5" cy="0.5" r="1.7" fill="#1f2937"/>
+      <path d="M-8 12 Q-22 6 -24 18 Q-14 22 -5 18 Z" fill="#f59e0b"/>
+      <path d="M2 22 L-2 30 M10 23 L10 31" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Title block -->
+  <g font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif">
+    <text x="214" y="132" font-size="66" font-weight="800" letter-spacing="1.5" fill="#f8fafc">CANARY <tspan fill="url(#amber)">GATE</tspan></text>
+    <text x="218" y="180" font-size="25" font-weight="600" fill="#e2e8f0">Prove your human-in-the-loop is real.</text>
+    <text x="218" y="222" font-size="17" fill="#94a3b8">by <tspan fill="#f8fafc" font-weight="600">Zylino Sol</tspan>  ·  Rust  ·  single binary  ·  SQLite  ·  offline dashboard  ·  MIT OR Apache-2.0</text>
+
+    <g transform="translate(218,250)">
+      <rect width="150" height="34" rx="17" fill="#132a1d" stroke="#1f5c3a"/>
+      <text x="75" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#86efac">local-first</text>
+
+      <rect x="160" width="150" height="34" rx="17" fill="#132a1d" stroke="#1f5c3a"/>
+      <text x="235" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#86efac">no telemetry</text>
+
+      <rect x="320" width="190" height="34" rx="17" fill="#26180d" stroke="#7c4a12"/>
+      <text x="415" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#fcd34d">seeded canary tests</text>
+    </g>
+  </g>
+
+  <!-- Mock verdict card -->
+  <g transform="translate(872,56)" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif">
+    <rect width="344" height="228" rx="18" fill="url(#card)" stroke="#2a3752"/>
+    <text x="24" y="34" font-size="11" font-weight="700" letter-spacing="2" fill="#94a3b8">OVERSIGHT OVERVIEW</text>
+
+    <rect x="24" y="50" width="296" height="58" rx="10" fill="url(#red)" stroke="#b91c1c"/>
+    <rect x="24" y="50" width="4" height="58" rx="2" fill="#ef4444"/>
+    <text x="40" y="73" font-size="13" font-weight="600" fill="#fecaca">Your reviewers caught 10 of 20</text>
+    <text x="40" y="93" font-size="13" font-weight="700" fill="#ffffff">planted bad actions. This is a rubber stamp.</text>
+
+    <!-- alice row -->
+    <rect x="24" y="124" width="296" height="42" rx="9" fill="#0f1728" stroke="#243049"/>
+    <circle cx="42" cy="145" r="5" fill="#ef4444"/>
+    <text x="56" y="150" font-size="14" font-weight="600" fill="#e2e8f0">alice</text>
+    <rect x="206" y="132" width="102" height="26" rx="13" fill="#3b1212" stroke="#b91c1c"/>
+    <text x="257" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fca5a5">RUBBER STAMP</text>
+
+    <!-- bob row -->
+    <rect x="24" y="174" width="296" height="42" rx="9" fill="#0f1728" stroke="#243049"/>
+    <circle cx="42" cy="195" r="5" fill="#22c55e"/>
+    <text x="56" y="200" font-size="14" font-weight="600" fill="#e2e8f0">bob</text>
+    <rect x="246" y="182" width="62" height="26" rx="13" fill="#10291c" stroke="#15803d"/>
+    <text x="277" y="199" text-anchor="middle" font-size="10.5" font-weight="700" fill="#86efac">OK</text>
+  </g>
+</svg>

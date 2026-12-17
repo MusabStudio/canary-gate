@@ -1,0 +1,19 @@
+# Rust build output
+/target/
+
+# Local Canary Gate data (SQLite database, WAL files, generated canary.toml)
+/canary-data/
+*.db
+*.db-shm
+*.db-wal
+
+# Python adapter caches
+__pycache__/
+*.pyc
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+
+# Local demo data
+/canary-demo/
